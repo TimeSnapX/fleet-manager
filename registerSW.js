@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/fleet-manager/sw.js', { scope: '/fleet-manager/' })})}
