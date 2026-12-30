@@ -1,0 +1,26 @@
+{
+  // Local development only. Do not deploy without the owner's approval.
+  // The D1 id is a placeholder; no Cloudflare resources have been created.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "fleet-manager-api",
+  "main": "index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "durable_objects": {
+    "bindings": [{ "name": "DEPOTS", "class_name": "DepotHub" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DepotHub"] }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fleet-manager",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": { "crons": ["17 17 * * *"] },
+  "vars": {
+    "ALLOWED_ORIGINS": "http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173,http://127.0.0.1:4173",
+    "LOCATION_RETENTION_DAYS": "30"
+  }
+}
